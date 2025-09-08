@@ -15,7 +15,7 @@ const Signin = ({ onLogin }) => {
         setLoading(true);
 
         try {
-            const response = await fetch('http://localhost:5000/api/signin', {
+            const response = await fetch(`${import.meta.env.VITE_BACKEND_ENDPOINT}/signin`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)

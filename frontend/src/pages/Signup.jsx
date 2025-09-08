@@ -19,7 +19,7 @@ const Signup = ({ onLogin }) => {
         setMessage('');
 
         try {
-            const response = await fetch('http://localhost:5000/api/signup', {
+            const response = await fetch(`${import.meta.env.VITE_BACKEND_ENDPOINT}/signup`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
@@ -54,7 +54,7 @@ const Signup = ({ onLogin }) => {
         setLoading(true);
 
         try {
-            const response = await fetch('http://localhost:5000/api/verify-otp', {
+            const response = await fetch(`${import.meta.env.VITE_BACKEND_ENDPOINT}/verify-otp`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email: formData.email, otp })
@@ -67,7 +67,7 @@ const Signup = ({ onLogin }) => {
                 toast.success('Email Verified', {
                     description: 'Account created successfully! Signing you in...'
                 });
-                const loginResponse = await fetch('http://localhost:5000/api/signin', {
+                const loginResponse = await fetch(`${import.meta.env.VITE_BACKEND_ENDPOINT}/signin`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(formData)
